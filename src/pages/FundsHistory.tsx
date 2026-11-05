@@ -27,6 +27,7 @@ import {
   Filter,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { paymentMethodLabel } from "@/shared/paymentMethods";
 
 interface Transaction {
   id: string;
@@ -58,10 +59,7 @@ function formatDate(value: string | null) {
   return d.toLocaleString();
 }
 
-function prettyMethod(method?: string) {
-  if (!method) return "—";
-  return method.replace(/_/g, " ");
-}
+const prettyMethod = paymentMethodLabel;
 
 export default function FundsHistory() {
   const accessToken = useAppSelector((s) => s.auth.accessToken);

@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { paymentMethodLabel } from "@/shared/paymentMethods";
 
 interface Transaction {
   id: string;
@@ -195,6 +196,13 @@ export default function TransactionsList() {
                   </TableCell>
                   <TableCell className="capitalize">
                     {tx.type}
+                    {/* Method matters for review: USDT deposits must be
+                        checked on the right network. */}
+                    {tx.method ? (
+                      <div className="text-[11px] font-semibold normal-case text-foreground/80">
+                        {paymentMethodLabel(tx.method)}
+                      </div>
+                    ) : null}
                     {tx.mt5Login ? (
                       <div className="text-[10px] text-muted-foreground font-mono">
                         MT5 {tx.mt5Login}

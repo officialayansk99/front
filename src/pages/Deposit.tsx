@@ -22,6 +22,7 @@ import {
   Wallet,
   Landmark,
   QrCode,
+  Coins,
   Upload,
   Info,
   Loader2,
@@ -33,6 +34,8 @@ import {
   type Mt5Provisioning,
 } from "@/shared/mt5Provisioning";
 import { DepositQrImage } from "@/shared/components/DepositQrImage";
+import { UsdtDepositPanel } from "@/shared/components/UsdtDepositPanel";
+import { USDT_NETWORKS, type UsdtNetwork } from "@/shared/paymentMethods";
 import { useDiwali } from "@/components/seasonal/useDiwali";
 import { DiwaliDepositBonus } from "@/components/seasonal/DiwaliDepositBonus";
 
@@ -86,6 +89,8 @@ export default function Deposit() {
     note: "",
   });
   const [proofFile, setProofFile] = useState<File | null>(null);
+  const [usdtNetwork, setUsdtNetwork] = useState<UsdtNetwork>("trc20");
+  const isUsdt = formData.method.startsWith("usdt_");
 
   const [depositInstructions, setDepositInstructions] =
     useState<DepositInstructions>(DEPOSIT_INSTRUCTIONS_FALLBACK);
@@ -375,11 +380,18 @@ export default function Deposit() {
                     <Tabs
                       defaultValue="bank_transfer"
                       onValueChange={(val) =>
-                        setFormData({ ...formData, method: val })
+                        setFormData({
+                          ...formData,
+                          // The USDT tab stores the chosen network, e.g. usdt_trc20.
+                          method:
+                            val === "usdt"
+                              ? USDT_NETWORKS[usdtNetwork].method
+                              : val,
+                        })
                       }
                       className="w-full"
                     >
-                      <TabsList className="grid w-full grid-cols-2 bg-background/50 h-auto min-h-10">
+                      <TabsList className="grid w-full grid-cols-3 bg-background/50 h-auto min-h-10">
                         <TabsTrigger
                           value="bank_transfer"
                           className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 py-2.5 h-auto whitespace-normal text-center leading-tight"
@@ -392,6 +404,12 @@ export default function Deposit() {
                           className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 py-2.5 h-auto whitespace-normal text-center leading-tight"
                         >
                           <QrCode size={14} className="shrink-0" /> UPI / QR
+                        </TabsTrigger>
+                        <TabsTrigger
+                          value="usdt"
+                          className="gap-1 sm:gap-2 text-xs sm:text-sm px-2 py-2.5 h-auto whitespace-normal text-center leading-tight"
+                        >
+                          <Coins size={14} className="shrink-0" /> USDT
                         </TabsTrigger>
                       </TabsList>
 
@@ -459,6 +477,20 @@ export default function Deposit() {
                             DEPOSIT_INSTRUCTIONS_FALLBACK.qrHelpText}
                         </p>
                       </TabsContent>
+
+                      <TabsContent value="usdt" className="mt-4 min-w-0">
+                        <UsdtDepositPanel
+                          network={usdtNetwork}
+                          amount={usdAmountNum}
+                          onNetworkChange={(n) => {
+                            setUsdtNetwork(n);
+                            setFormData({
+                              ...formData,
+                              method: USDT_NETWORKS[n].method,
+                            });
+                          }}
+                        />
+                      </TabsContent>
                     </Tabs>
                   </div>
 
@@ -495,7 +527,11 @@ export default function Deposit() {
                     <Label htmlFor="note">Optional Comment</Label>
                     <Input
                       id="note"
-                      placeholder="e.g. Deposit for ECN account"
+                      placeholder={
+                        isUsdt
+                          ? "Paste your transaction hash (TxID)"
+                          : "e.g. Deposit for ECN account"
+                      }
                       className="bg-background/50"
                       value={formData.note}
                       onChange={(e) =>
