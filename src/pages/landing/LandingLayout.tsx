@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import {
   Mail,
   Menu,
@@ -10,8 +10,13 @@ import {
   ChevronDown,
 } from "lucide-react";
 import Logo from "@/components/Logo";
+import { useDiwali } from "@/components/seasonal/useDiwali";
+import DiwaliStrip from "@/components/seasonal/DiwaliStrip";
 
 export default function LandingLayout() {
+  // Seasonal: Diwali strip on inner pages; the home hero carries the offer.
+  const diwali = useDiwali();
+  const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [openSection, setOpenSection] = useState<
@@ -75,6 +80,10 @@ export default function LandingLayout() {
             Read more
           </Link>
         </div>
+
+        {diwali.festival && pathname !== "/" && (
+          <DiwaliStrip festival={diwali.festival} surface="landing" ctaTo="/" />
+        )}
 
         {/* Navbar */}
         <nav className="relative z-[100] flex items-center justify-between pl-0 pr-4 py-6 sm:px-6 max-w-7xl mx-auto w-full">
@@ -577,12 +586,11 @@ export default function LandingLayout() {
             </div>
 
             {/* Regulatory: add the client's own licence/registration details here once provided. Do not reuse another firm's licence. */}
-                        <div className="md:col-span-full text-xs text-muted-foreground space-y-1">
+            <div className="md:col-span-full text-xs text-muted-foreground space-y-1">
               <p>FCA reference number: 808113</p>
               <p>FSC Mauritius, Investment Dealer's Licence: GB23202701</p>
               <p>FSC Belize, licence number: 8557559</p>
             </div>
-
           </div>
 
           <div className="pt-8 border-t border-border">

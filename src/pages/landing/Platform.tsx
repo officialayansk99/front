@@ -114,8 +114,8 @@ export default function Platform() {
               Available on all devices
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Download and start trading in minutes. Your Equiti Capitals account
-              works seamlessly across all MetaTrader 5 versions.
+              Download and start trading in minutes. Your Equiti Capitals
+              account works seamlessly across all MetaTrader 5 versions.
             </p>
           </div>
 

@@ -43,8 +43,8 @@ export default function WhyChooseUs() {
               3. Unmatched Security
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Our platforms use modern encryption and secure account
-              access to keep your personal and financial data protected.
+              Our platforms use modern encryption and secure account access to
+              keep your personal and financial data protected.
             </p>
           </div>
         </div>

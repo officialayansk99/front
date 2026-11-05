@@ -332,6 +332,61 @@
   transform: rotateY(-2deg) rotateX(1deg) scale(1.02);
 }
 
+/* ── Diwali lamps ─────────────────────────────────────────────────────
+   Flames flicker and their glow breathes; nothing else on the page moves
+   for the festival apart from the sparks behind the hero statement. */
+
+@keyframes diwali-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.08) skewX(-2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.94) skewX(1.5deg);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.04) skewX(-1deg);
+    opacity: 1;
+  }
+}
+
+.animate-diwali-flicker {
+  animation: diwali-flicker 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes diwali-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.animate-diwali-halo {
+  animation: diwali-halo 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-diwali-flicker,
+  .animate-diwali-halo {
+    animation: none;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

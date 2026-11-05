@@ -26,7 +26,8 @@ import MarketBoard from "./components/home/MarketBoard";
 import MarketsTabs from "./components/home/MarketsTabs";
 import AccountComparison from "./components/home/AccountComparison";
 import Regulations from "./components/home/Regulations";
-
+import { useDiwali } from "@/components/seasonal/useDiwali";
+import DiwaliHero from "@/components/seasonal/DiwaliHero";
 
 const trustFigures = [
   { value: "50,000+", label: "Active traders" },
@@ -123,60 +124,73 @@ export default function Home() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [platformMode, setPlatformMode] = useState<PlatformMode>("desktop");
   const activeMode = platformModes[platformMode];
+  const diwali = useDiwali();
 
   return (
     <div className="bg-background text-foreground overflow-hidden">
+      {/* Diwali swaps in its own hero — same shape, with the bonus
+          calculator in the board's place — then steps aside after Bhai Dooj. */}
+      {diwali.festival && (
+        <DiwaliHero
+          festival={diwali.festival}
+          effects={diwali.enabled}
+          onToggleEffects={diwali.toggle}
+        />
+      )}
+
       {/* ════════════════════════════════════════════════════════════
           HERO — centred statement over a market board. No split layout,
           no mockup: the prices are the picture.
       ════════════════════════════════════════════════════════════ */}
-      <section className="relative z-10 pt-10 pb-16 lg:pt-16">
-        <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl mx-auto text-center"
-          >
-            <p className="eyebrow mb-6">
-              Forex · Commodities · Stocks · Crypto — on MetaTrader 5
-            </p>
-            <h1 className="font-display text-[2.5rem] sm:text-6xl lg:text-7xl font-semibold leading-[1.02] mb-6 text-balance">
-              Raw spreads. <span className="text-gold-ink">Real</span>{" "}
-              execution.
-            </h1>
-            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-9 leading-relaxed">
-              Trade global markets from 0.0 pips with fills under 30ms and no
-              dealing desk — priced by seven Tier-1 liquidity providers.
-            </p>
+      {!diwali.festival && (
+        <section className="relative z-10 pt-10 pb-16 lg:pt-16">
+          <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
+          <div className="relative max-w-7xl mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-4xl mx-auto text-center"
+            >
+              <p className="eyebrow mb-6">
+                Forex · Commodities · Stocks · Crypto — on MetaTrader 5
+              </p>
+              <h1 className="font-display text-[2.5rem] sm:text-6xl lg:text-7xl font-semibold leading-[1.02] mb-6 text-balance">
+                Raw spreads. <span className="text-gold-ink">Real</span>{" "}
+                execution.
+              </h1>
+              <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-9 leading-relaxed">
+                Trade global markets from 0.0 pips with fills under 30ms and no
+                dealing desk — priced by seven Tier-1 liquidity providers.
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-6">
-              <Link to="/login?mode=register" className="btn-cta group">
-                Open live account
-                <ArrowRight
-                  size={18}
-                  className="group-hover:translate-x-0.5 transition-transform"
-                />
-              </Link>
-              <a
-                href="#accounts"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-border bg-card/60 hover:border-primary/50 text-foreground font-semibold transition-colors"
-              >
-                Compare accounts <ArrowDown size={16} />
-              </a>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-6">
+                <Link to="/login?mode=register" className="btn-cta group">
+                  Open live account
+                  <ArrowRight
+                    size={18}
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
+                </Link>
+                <a
+                  href="#accounts"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-border bg-card/60 hover:border-primary/50 text-foreground font-semibold transition-colors"
+                >
+                  Compare accounts <ArrowDown size={16} />
+                </a>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                From $100 to start · Swap-free Islamic account · 24/5 support
+              </p>
+            </motion.div>
+
+            <div className="mt-14">
+              <MarketBoard />
             </div>
-
-            <p className="text-xs text-muted-foreground">
-              From $100 to start · Swap-free Islamic account · 24/5 support
-            </p>
-          </motion.div>
-
-          <div className="mt-14">
-            <MarketBoard />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Trust figures — one bordered row, not an icon banner */}
       <section className="relative z-10 border-y border-border bg-card">
@@ -199,9 +213,7 @@ export default function Home() {
           </dl>
         </div>
       </section>
-            <Regulations />
-
-
+      <Regulations />
 
       {/* Markets */}
       <section className="relative z-10 py-24">

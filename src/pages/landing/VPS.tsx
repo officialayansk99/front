@@ -65,8 +65,8 @@ export default function VPS() {
               Get Your Free VPS Today
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-              Equiti Capitals offers a complimentary VPS to clients who maintain a
-              minimum account balance and meet our monthly trading volume
+              Equiti Capitals offers a complimentary VPS to clients who maintain
+              a minimum account balance and meet our monthly trading volume
               requirements. Contact support to claim yours.
             </p>
             <button className="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-bold hover:shadow-lg hover:shadow-primary/30 transition-all">

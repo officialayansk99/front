@@ -19,6 +19,10 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // Laptops with little height: small screens, or 150% display scaling.
+        short: { raw: "(min-width: 1024px) and (max-height: 820px)" },
+      },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Inter", "system-ui", "sans-serif"],

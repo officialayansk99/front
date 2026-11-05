@@ -16,8 +16,8 @@ export default function Forex() {
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               The foreign exchange market is the largest and most liquid
-              financial market in the world. With Equiti Capitals, you gain direct
-              access to Tier-1 liquidity providers, ensuring ultra-fast
+              financial market in the world. With Equiti Capitals, you gain
+              direct access to Tier-1 liquidity providers, ensuring ultra-fast
               execution and razor-thin spreads across major, minor, and exotic
               currency pairs.
             </p>

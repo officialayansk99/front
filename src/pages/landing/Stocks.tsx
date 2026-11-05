@@ -14,8 +14,8 @@ export default function Stocks() {
             Global Equities at Your Fingertips
           </h2>
           <p className="text-muted-foreground leading-relaxed text-lg">
-            With Equiti Capitals, you can trade Contracts for Difference (CFDs) on
-            the world's most popular stocks. Benefit from price movements in
+            With Equiti Capitals, you can trade Contracts for Difference (CFDs)
+            on the world's most popular stocks. Benefit from price movements in
             both directions without needing to own the underlying asset.
           </p>
         </div>

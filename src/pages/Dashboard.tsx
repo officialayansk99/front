@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { http } from "@/shared/api/http";
 import { useAppSelector } from "@/app/hooks";
+import DiwaliPortalOffer from "@/components/seasonal/DiwaliPortalOffer";
 
 /* ---------------- THEME DETECTOR ---------------- */
 function useThemeDetector() {
@@ -419,6 +420,9 @@ export default function Dashboard() {
           </h1>
         </div>
       </motion.div>
+
+      {/* Diwali offer — renders only during the festival window. */}
+      <DiwaliPortalOffer />
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-4">

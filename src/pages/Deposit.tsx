@@ -33,6 +33,8 @@ import {
   type Mt5Provisioning,
 } from "@/shared/mt5Provisioning";
 import { DepositQrImage } from "@/shared/components/DepositQrImage";
+import { useDiwali } from "@/components/seasonal/useDiwali";
+import { DiwaliDepositBonus } from "@/components/seasonal/DiwaliDepositBonus";
 
 export interface DepositInstructions {
   beneficiaryName: string;
@@ -94,7 +96,11 @@ export default function Deposit() {
     unavailable?: boolean;
   } | null>(null);
 
-  const presetAmounts = [100, 200, 300, 500, 1000, 2000];
+  const diwali = useDiwali();
+  // During Diwali the shortcuts include the two bonus thresholds.
+  const presetAmounts = diwali.festival
+    ? [100, 500, 1000, 2500, 5000, 10000]
+    : [100, 200, 300, 500, 1000, 2000];
 
   useEffect(() => {
     fetchMt5Provisioning()
@@ -352,10 +358,16 @@ export default function Deposit() {
                             setFormData({ ...formData, amount: String(amt) })
                           }
                         >
-                          ${amt}
+                          ${amt.toLocaleString("en-US")}
                         </Button>
                       ))}
                     </div>
+                    {diwali.festival && (
+                      <DiwaliDepositBonus
+                        festival={diwali.festival}
+                        amount={usdAmountNum}
+                      />
+                    )}
                   </div>
 
                   <div className="grid gap-2">
@@ -525,9 +537,9 @@ export default function Deposit() {
                 after verification.
               </p>
               <p>
-                <strong className="text-foreground">Fees:</strong> Equiti Capitals
-                does not charge any deposit fees. However, your bank or payment
-                provider might apply their own transaction fees.
+                <strong className="text-foreground">Fees:</strong> Equiti
+                Capitals does not charge any deposit fees. However, your bank or
+                payment provider might apply their own transaction fees.
               </p>
               <p>
                 <strong className="text-foreground">Support:</strong> If your

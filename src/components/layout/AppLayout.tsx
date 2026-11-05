@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import AppSidebar from "./AppSidebar";
 import Navbar from "./Navbar";
 import { cn } from "@/lib/utils";
+import DiwaliPortalStrip from "@/components/seasonal/DiwaliPortalStrip";
 
 export default function AppLayout() {
   const { isAuthenticated } = useAuth();
@@ -37,6 +38,8 @@ export default function AppLayout() {
         )}
       >
         <Navbar onMenuClick={() => setCollapsed(false)} />
+        {/* Seasonal: renders only during the Diwali window. */}
+        <DiwaliPortalStrip />
         <main className="flex-1 p-4 lg:p-6 overflow-auto min-w-0">
           <Outlet />
         </main>
