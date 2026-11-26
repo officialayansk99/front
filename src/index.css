@@ -387,6 +387,29 @@
   }
 }
 
+/* ── Black Friday sale ribbon ─────────────────────────────────────────
+   The track holds two identical copies and slides by exactly one, so the
+   loop is seamless. Components only add the class when motion is allowed;
+   the media query is a second guard. */
+@keyframes bf-ribbon {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bf-ribbon {
+  animation: bf-ribbon 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bf-ribbon {
+    animation: none;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

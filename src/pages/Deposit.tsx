@@ -38,6 +38,8 @@ import { UsdtDepositPanel } from "@/shared/components/UsdtDepositPanel";
 import { USDT_NETWORKS, type UsdtNetwork } from "@/shared/paymentMethods";
 import { useDiwali } from "@/components/seasonal/useDiwali";
 import { DiwaliDepositBonus } from "@/components/seasonal/DiwaliDepositBonus";
+import { useBlackFriday } from "@/components/seasonal/useBlackFriday";
+import { PromoDepositBonus } from "@/components/seasonal/PromoDepositBonus";
 
 export interface DepositInstructions {
   beneficiaryName: string;
@@ -102,10 +104,12 @@ export default function Deposit() {
   } | null>(null);
 
   const diwali = useDiwali();
-  // During Diwali the shortcuts include the two bonus thresholds.
-  const presetAmounts = diwali.festival
-    ? [100, 500, 1000, 2500, 5000, 10000]
-    : [100, 200, 300, 500, 1000, 2000];
+  const blackFriday = useBlackFriday();
+  // During a bonus campaign the shortcuts include the two bonus thresholds.
+  const presetAmounts =
+    diwali.festival || blackFriday.promo
+      ? [100, 500, 1000, 2500, 5000, 10000]
+      : [100, 200, 300, 500, 1000, 2000];
 
   useEffect(() => {
     fetchMt5Provisioning()
@@ -370,6 +374,13 @@ export default function Deposit() {
                     {diwali.festival && (
                       <DiwaliDepositBonus
                         festival={diwali.festival}
+                        amount={usdAmountNum}
+                      />
+                    )}
+                    {blackFriday.promo && (
+                      <PromoDepositBonus
+                        promo={blackFriday.promo}
+                        offerName="Black Friday"
                         amount={usdAmountNum}
                       />
                     )}

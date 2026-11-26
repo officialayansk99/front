@@ -28,6 +28,8 @@ import AccountComparison from "./components/home/AccountComparison";
 import Regulations from "./components/home/Regulations";
 import { useDiwali } from "@/components/seasonal/useDiwali";
 import DiwaliHero from "@/components/seasonal/DiwaliHero";
+import { useBlackFriday } from "@/components/seasonal/useBlackFriday";
+import BlackFridayHero from "@/components/seasonal/BlackFridayHero";
 
 const trustFigures = [
   { value: "50,000+", label: "Active traders" },
@@ -125,12 +127,25 @@ export default function Home() {
   const [platformMode, setPlatformMode] = useState<PlatformMode>("desktop");
   const activeMode = platformModes[platformMode];
   const diwali = useDiwali();
+  const blackFriday = useBlackFriday();
+  // At most one campaign hero; Black Friday wins if windows ever overlap.
+  const showDiwali = !!diwali.festival && !blackFriday.promo;
+  const campaignHero = !!blackFriday.promo || showDiwali;
 
   return (
     <div className="bg-background text-foreground overflow-hidden">
+      {/* Black Friday – Cyber Monday: an onyx hero band with the calculator
+          board in the market board's place. */}
+      {blackFriday.promo && (
+        <BlackFridayHero
+          promo={blackFriday.promo}
+          motion={blackFriday.motion}
+        />
+      )}
+
       {/* Diwali swaps in its own hero — same shape, with the bonus
           calculator in the board's place — then steps aside after Bhai Dooj. */}
-      {diwali.festival && (
+      {showDiwali && diwali.festival && (
         <DiwaliHero
           festival={diwali.festival}
           effects={diwali.enabled}
@@ -142,7 +157,7 @@ export default function Home() {
           HERO — centred statement over a market board. No split layout,
           no mockup: the prices are the picture.
       ════════════════════════════════════════════════════════════ */}
-      {!diwali.festival && (
+      {!campaignHero && (
         <section className="relative z-10 pt-10 pb-16 lg:pt-16">
           <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
           <div className="relative max-w-7xl mx-auto px-6">

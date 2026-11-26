@@ -12,10 +12,13 @@ import {
 import Logo from "@/components/Logo";
 import { useDiwali } from "@/components/seasonal/useDiwali";
 import DiwaliStrip from "@/components/seasonal/DiwaliStrip";
+import { useBlackFriday } from "@/components/seasonal/useBlackFriday";
+import BlackFridayStrip from "@/components/seasonal/BlackFridayStrip";
 
 export default function LandingLayout() {
-  // Seasonal: Diwali strip on inner pages; the home hero carries the offer.
+  // Seasonal: campaign strips on inner pages; the home hero carries the offer.
   const diwali = useDiwali();
+  const blackFriday = useBlackFriday();
   const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -83,6 +86,13 @@ export default function LandingLayout() {
 
         {diwali.festival && pathname !== "/" && (
           <DiwaliStrip festival={diwali.festival} surface="landing" ctaTo="/" />
+        )}
+        {blackFriday.promo && pathname !== "/" && (
+          <BlackFridayStrip
+            promo={blackFriday.promo}
+            surface="landing"
+            ctaTo="/"
+          />
         )}
 
         {/* Navbar */}
