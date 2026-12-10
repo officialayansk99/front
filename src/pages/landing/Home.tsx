@@ -30,6 +30,8 @@ import { useDiwali } from "@/components/seasonal/useDiwali";
 import DiwaliHero from "@/components/seasonal/DiwaliHero";
 import { useBlackFriday } from "@/components/seasonal/useBlackFriday";
 import BlackFridayHero from "@/components/seasonal/BlackFridayHero";
+import { useHoliday } from "@/components/seasonal/useHoliday";
+import HolidayHero from "@/components/seasonal/HolidayHero";
 
 const trustFigures = [
   { value: "50,000+", label: "Active traders" },
@@ -128,15 +130,28 @@ export default function Home() {
   const activeMode = platformModes[platformMode];
   const diwali = useDiwali();
   const blackFriday = useBlackFriday();
-  // At most one campaign hero; Black Friday wins if windows ever overlap.
-  const showDiwali = !!diwali.festival && !blackFriday.promo;
-  const campaignHero = !!blackFriday.promo || showDiwali;
+  const holiday = useHoliday();
+  // At most one campaign hero; the year-end offer wins, then Black Friday,
+  // if windows ever overlap.
+  const showBlackFriday = !!blackFriday.promo && !holiday.promo;
+  const showDiwali = !!diwali.festival && !blackFriday.promo && !holiday.promo;
+  const campaignHero = !!holiday.promo || showBlackFriday || showDiwali;
 
   return (
     <div className="bg-background text-foreground overflow-hidden">
       {/* Black Friday – Cyber Monday: an onyx hero band with the calculator
           board in the market board's place. */}
-      {blackFriday.promo && (
+      {/* Christmas & New Year: a winter-night hero with the calculator board
+          in the market board's place. */}
+      {holiday.promo && (
+        <HolidayHero
+          promo={holiday.promo}
+          snow={holiday.snow}
+          onToggleSnow={holiday.toggleSnow}
+        />
+      )}
+
+      {showBlackFriday && blackFriday.promo && (
         <BlackFridayHero
           promo={blackFriday.promo}
           motion={blackFriday.motion}

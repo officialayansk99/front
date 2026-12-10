@@ -39,6 +39,7 @@ import { USDT_NETWORKS, type UsdtNetwork } from "@/shared/paymentMethods";
 import { useDiwali } from "@/components/seasonal/useDiwali";
 import { DiwaliDepositBonus } from "@/components/seasonal/DiwaliDepositBonus";
 import { useBlackFriday } from "@/components/seasonal/useBlackFriday";
+import { useHoliday } from "@/components/seasonal/useHoliday";
 import { PromoDepositBonus } from "@/components/seasonal/PromoDepositBonus";
 
 export interface DepositInstructions {
@@ -105,9 +106,10 @@ export default function Deposit() {
 
   const diwali = useDiwali();
   const blackFriday = useBlackFriday();
+  const holiday = useHoliday();
   // During a bonus campaign the shortcuts include the two bonus thresholds.
   const presetAmounts =
-    diwali.festival || blackFriday.promo
+    diwali.festival || blackFriday.promo || holiday.promo
       ? [100, 500, 1000, 2500, 5000, 10000]
       : [100, 200, 300, 500, 1000, 2000];
 
@@ -381,6 +383,13 @@ export default function Deposit() {
                       <PromoDepositBonus
                         promo={blackFriday.promo}
                         offerName="Black Friday"
+                        amount={usdAmountNum}
+                      />
+                    )}
+                    {holiday.promo && (
+                      <PromoDepositBonus
+                        promo={holiday.promo}
+                        offerName="Year-end"
                         amount={usdAmountNum}
                       />
                     )}

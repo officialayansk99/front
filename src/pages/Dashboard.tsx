@@ -14,6 +14,7 @@ import { http } from "@/shared/api/http";
 import { useAppSelector } from "@/app/hooks";
 import DiwaliPortalOffer from "@/components/seasonal/DiwaliPortalOffer";
 import BlackFridayPortalOffer from "@/components/seasonal/BlackFridayPortalOffer";
+import HolidayPortalOffer from "@/components/seasonal/HolidayPortalOffer";
 
 /* ---------------- THEME DETECTOR ---------------- */
 function useThemeDetector() {
@@ -427,6 +428,9 @@ export default function Dashboard() {
 
       {/* Black Friday offer — renders only Black Friday to Cyber Monday. */}
       <BlackFridayPortalOffer />
+
+      {/* Christmas & New Year offer — renders only during its window. */}
+      <HolidayPortalOffer />
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-4 gap-4">
