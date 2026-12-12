@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HolidayLights } from "@/components/seasonal/HolidayHero";
 import {
-  DEPOSIT_BONUS_TIERS,
   formatClock,
+  maxBonusPct,
   useOfferClock,
   type PromoWindow,
 } from "@/components/seasonal/promo";
@@ -50,7 +50,8 @@ export default function HolidayPortalOffer() {
               id="holiday-portal-heading"
               className="font-display text-2xl font-semibold leading-tight sm:text-3xl"
             >
-              Close {promo.year} with your deposit matched, 100%.
+              Close {promo.year} with up to {maxBonusPct(promo.tiers)}% on your
+              deposit.
             </h2>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
@@ -69,7 +70,7 @@ export default function HolidayPortalOffer() {
           </div>
 
           <dl className="grid grid-cols-2 divide-x divide-border rounded-lg border border-border bg-card/80">
-            {DEPOSIT_BONUS_TIERS.map((t) => (
+            {promo.tiers.map((t) => (
               <div key={t.min} className="p-3 sm:p-4">
                 <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {t.label}

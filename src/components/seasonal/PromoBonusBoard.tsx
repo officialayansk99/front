@@ -25,15 +25,24 @@ export function PromoBonusBoard({ promo, title }: PromoBonusBoardProps) {
   const [raw, setRaw] = useState("5000");
   const amount = Number.parseFloat(raw);
   const deposit = Number.isFinite(amount) && amount > 0 ? amount : 0;
-  const reward = bonusReward(amount);
+  const { tiers } = promo;
+  const reward = bonusReward(amount, tiers);
+  const hasCashback = tiers.some((t) => t.cashbackPct > 0);
 
   const tiles = [
     { label: "Credit bonus", value: formatUsd(reward.bonus) },
-    { label: "Cashback", value: formatUsd(reward.cashback) },
+    hasCashback
+      ? { label: "Cashback", value: formatUsd(reward.cashback) }
+      : {
+          label: "Bonus rate",
+          value: reward.tier ? `${reward.tier.bonusPct}%` : "—",
+        },
     { label: "Balance with bonus", value: formatUsd(deposit + reward.bonus) },
     {
       label: "Your tier",
-      value: reward.tier ? reward.tier.label : "Below $1,000",
+      value: reward.tier
+        ? reward.tier.label
+        : `Below ${formatUsd(tiers[0].min)}`,
     },
   ];
 
@@ -123,10 +132,10 @@ export function PromoBonusBoard({ promo, title }: PromoBonusBoardProps) {
                 <strong className="font-mono text-foreground">
                   {formatUsd(reward.next.gap)}
                 </strong>{" "}
-                to get {reward.next.tier.perk}.
+                to get a {reward.next.tier.perk}.
               </>
             ) : (
-              <>Top tier: 100% credit bonus plus 5% cashback.</>
+              <>Top tier: {tiers[tiers.length - 1].perk}.</>
             )}
           </p>
         </div>

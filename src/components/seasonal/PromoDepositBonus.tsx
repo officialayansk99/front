@@ -2,6 +2,7 @@ import { Gift } from "lucide-react";
 import {
   bonusReward,
   formatUsd,
+  offerSummary,
   type PromoWindow,
 } from "@/components/seasonal/promo";
 
@@ -23,15 +24,16 @@ export function PromoDepositBonus({
   offerName,
   amount,
 }: PromoDepositBonusProps) {
-  const reward = bonusReward(amount);
+  const { tiers } = promo;
+  const reward = bonusReward(amount, tiers);
   const teaser = promo.phase === "teaser";
 
   let headline: string;
   if (teaser) {
-    headline = `${offerName} bonus opens ${promo.opensLabel}. Deposits from then get 100% credit from $1,000, plus 5% cashback from $5,000.`;
+    headline = `${offerName} bonus opens ${promo.opensLabel}. Deposits from then get ${offerSummary(tiers)}.`;
   } else if (!reward.tier) {
     headline = reward.next
-      ? `Add ${formatUsd(reward.next.gap)} more to get a 100% credit bonus (from $1,000).`
+      ? `Add ${formatUsd(reward.next.gap)} more to get a ${tiers[0].perk} (from ${formatUsd(tiers[0].min)}).`
       : "";
   } else if (reward.cashback > 0) {
     headline = `This deposit earns ${formatUsd(reward.bonus)} credit bonus + ${formatUsd(reward.cashback)} cashback.`;
@@ -41,7 +43,7 @@ export function PromoDepositBonus({
 
   const nudge =
     !teaser && reward.tier && reward.next
-      ? `Add ${formatUsd(reward.next.gap)} more to also get 5% cashback.`
+      ? `Add ${formatUsd(reward.next.gap)} more to get a ${reward.next.tier.perk}.`
       : null;
 
   return (

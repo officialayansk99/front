@@ -3,6 +3,7 @@ import { ArrowRight, Snowflake, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   formatClock,
+  offerSummary,
   useOfferClock,
   type PromoWindow,
 } from "@/components/seasonal/promo";
@@ -65,8 +66,7 @@ export default function HolidayStrip({
         <p className="min-w-0 flex-1 text-xs leading-snug sm:text-sm">
           <span className="font-semibold">{headline}.</span>{" "}
           <span className="hidden text-muted-foreground md:inline">
-            100% credit bonus on deposits from $1,000 — plus 5% cashback from
-            $5,000. T&amp;C apply.
+            {offerSummary(promo.tiers)}. T&amp;C apply.
           </span>
         </p>
         <span className="shrink-0 whitespace-nowrap border-l border-border pl-3 text-xs font-semibold tabular-nums sm:pl-5">

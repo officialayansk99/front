@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import {
+  type BonusTier,
   istYear,
   promoWindow,
   useReducedMotionPref,
@@ -8,7 +9,7 @@ import {
 
 /**
  * Christmas & New Year (year-end) campaign, on the landing site and the client
- * portal. Same bonus tiers as Diwali and Black Friday (see promo.ts).
+ * portal.
  *
  * Brokers run their holiday offers through December and most close on 31 Dec,
  * so this one ends on New Year's Eve: "the year-end bonus" reads true right up
@@ -18,6 +19,28 @@ export const HOLIDAY_DATES: Record<number, { opens: string; lastDay: string }> =
   {
     2026: { opens: "2026-12-11", lastDay: "2026-12-31" },
   };
+
+/**
+ * Client brief for the year-end offer (no cashback this time):
+ *   $1,000 – $4,999   → 100% credit bonus
+ *   $5,000 and above  → 125% credit bonus
+ */
+export const YEAR_END_TIERS: BonusTier[] = [
+  {
+    min: 1000,
+    bonusPct: 100,
+    cashbackPct: 0,
+    label: "$1,000 – $4,999",
+    perk: "100% credit bonus",
+  },
+  {
+    min: 5000,
+    bonusPct: 125,
+    cashbackPct: 0,
+    label: "$5,000 and above",
+    perk: "125% credit bonus",
+  },
+];
 
 /** Teaser window before the offer opens. */
 const LEAD_IN_DAYS = 5;
@@ -33,6 +56,7 @@ export function holidayWindow(date = new Date()): PromoWindow | null {
     opens: dates.opens,
     lastDay: dates.lastDay,
     leadInDays: LEAD_IN_DAYS,
+    tiers: YEAR_END_TIERS,
   });
 }
 

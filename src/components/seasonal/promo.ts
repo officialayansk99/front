@@ -50,6 +50,16 @@ export const DEPOSIT_BONUS_TIERS: BonusTier[] = [
   },
 ];
 
+/** "100% credit bonus from $1,000; 125% credit bonus from $5,000". */
+export function offerSummary(tiers: BonusTier[]): string {
+  return tiers.map((t) => `${t.perk} from ${formatUsd(t.min)}`).join("; ");
+}
+
+/** The highest credit-bonus percent on offer ("up to 125%"). */
+export function maxBonusPct(tiers: BonusTier[]): number {
+  return Math.max(...tiers.map((t) => t.bonusPct));
+}
+
 export interface BonusReward {
   /** The tier this deposit qualifies for, or null below the first tier. */
   tier: BonusTier | null;
@@ -148,6 +158,8 @@ export interface PromoWindow {
   opensLabel: string;
   /** "27–30 November". */
   rangeLabel: string;
+  /** This campaign's bonus tiers, lowest first. */
+  tiers: BonusTier[];
 }
 
 /**
@@ -162,7 +174,13 @@ export function promoWindow(
     opens,
     lastDay,
     leadInDays,
-  }: { opens: string; lastDay: string; leadInDays: number },
+    tiers = DEPOSIT_BONUS_TIERS,
+  }: {
+    opens: string;
+    lastDay: string;
+    leadInDays: number;
+    tiers?: BonusTier[];
+  },
 ): PromoWindow | null {
   const startsAtMs = istMidnightMs(opens);
   const endsAtMs = istMidnightMs(lastDay) + DAY_MS;
@@ -183,6 +201,7 @@ export function promoWindow(
     endsAtMs,
     opensLabel: dayLabel(opens),
     rangeLabel: rangeLabel(opens, lastDay),
+    tiers,
   };
 }
 

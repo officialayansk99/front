@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { holidayWindow } from "@/components/seasonal/useHoliday";
+import {
+  bonusReward,
+  maxBonusPct,
+  offerSummary,
+} from "@/components/seasonal/promo";
 
 /**
  * 2026: offer 11–31 Dec, teaser from 6 Dec, all read in IST. Inputs are UTC
@@ -40,5 +45,40 @@ describe("holidayWindow", () => {
 
   it("stays off in a year with no dates", () => {
     expect(holidayWindow(utc(2030, 11, 24, 12))).toBeNull();
+  });
+});
+
+describe("year-end tiers (100% / 125%, no cashback)", () => {
+  const tiers = holidayWindow(utc(2026, 11, 24, 6))!.tiers;
+
+  it("matches the brief at each boundary", () => {
+    expect(bonusReward(999, tiers)).toMatchObject({ tier: null, bonus: 0 });
+    expect(bonusReward(1000, tiers)).toMatchObject({
+      bonus: 1000,
+      cashback: 0,
+    });
+    expect(bonusReward(4999, tiers)).toMatchObject({
+      bonus: 4999,
+      cashback: 0,
+    });
+    expect(bonusReward(5000, tiers)).toMatchObject({
+      bonus: 6250,
+      cashback: 0,
+    });
+    expect(bonusReward(10000, tiers)).toMatchObject({
+      bonus: 12500,
+      next: null,
+    });
+  });
+
+  it("summarises the offer for the copy", () => {
+    expect(maxBonusPct(tiers)).toBe(125);
+    expect(offerSummary(tiers)).toBe(
+      "100% credit bonus from $1,000; 125% credit bonus from $5,000",
+    );
+  });
+
+  it("leaves the Diwali / Black Friday tiers unchanged", () => {
+    expect(bonusReward(5000)).toMatchObject({ bonus: 5000, cashback: 250 });
   });
 });

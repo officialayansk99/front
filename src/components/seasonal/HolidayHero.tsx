@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import HolidaySnow from "@/components/seasonal/HolidaySnow";
 import { PromoBonusBoard } from "@/components/seasonal/PromoBonusBoard";
 import {
+  formatUsd,
+  maxBonusPct,
   pad2,
   useOfferClock,
   type PromoWindow,
@@ -101,6 +103,7 @@ export default function HolidayHero({
   snow,
   onToggleSnow,
 }: HolidayHeroProps) {
+  const [low, high] = promo.tiers;
   return (
     <section
       aria-labelledby="holiday-hero-heading"
@@ -136,16 +139,17 @@ export default function HolidayHero({
             id="holiday-hero-heading"
             className="mb-6 text-balance font-display text-[2.5rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl short:mb-3 short:text-5xl"
           >
-            Close {promo.year} with your deposit matched,{" "}
+            Close {promo.year} with up to{" "}
             <span className="text-primary underline decoration-primary/60 decoration-[0.08em] underline-offset-[0.15em]">
-              100%
-            </span>
-            .
+              {maxBonusPct(promo.tiers)}%
+            </span>{" "}
+            on your deposit.
           </h1>
 
           <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-xl short:mb-4 short:text-base">
-            Our year-end bonus: deposit $1,000 or more by New Year&apos;s Eve
-            and get a 100% credit bonus. From $5,000, we add 5% cashback on top.
+            Our year-end bonus: deposit {formatUsd(low.min)} or more by New
+            Year&apos;s Eve and get a {low.bonusPct}% credit bonus. From{" "}
+            {formatUsd(high.min)}, it rises to {high.bonusPct}%.
           </p>
 
           <Countdown promo={promo} />
